@@ -79,8 +79,12 @@ jobs:
           java-version: '21'
           distribution: 'temurin'
 
+      # Default action ini meminta paket 'tools' yang sudah dihapus Google
+      # (error: Failed to find package 'tools'), jadi diganti 'platform-tools'.
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
